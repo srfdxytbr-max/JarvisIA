@@ -78,3 +78,12 @@ button{color:inherit}
 .send-button:not(:disabled):hover{background:#80caff;transform:translateY(-1px)}
 .disclaimer{text-align:center;font-size:8px;color:#4e5c70;margin-top:11px;letter-spacing:.15px}
 @media(max-width:700px){.sidebar{display:none}.topbar{height:57px;padding:0 18px}.mobile-menu{display:block;color:#91a2b8;padding:5px}.breadcrumb{margin-right:auto;margin-left:10px}.conversation{padding:25px 17px 15px}.welcome{margin-top:-5px}.orb-wrap{transform:scale(.88);margin-bottom:16px}.suggestions{grid-template-columns:1fr;margin-top:28px}.composer-area{padding:0 13px 14px}.composer{padding:12px}.disclaimer{font-size:7px}.messages{padding:10px 0}}
+
+/* Histórico de conversas */
+.history-section{margin-top:20px;min-height:0;overflow:hidden}
+.empty-history{font-size:10px;line-height:1.6;color:#59677d;padding:0 10px}
+.conversation-list{display:flex;flex-direction:column;gap:3px;max-height:220px;overflow-y:auto}
+.history-item{width:100%;min-width:0;text-align:left;background:transparent;border:1px solid transparent;border-radius:7px;padding:9px 10px;color:#8291a6;font-size:10px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.history-item:hover{background:rgba(255,255,255,.035);color:#c8d8e9}
+.history-item.selected{background:rgba(73,142,204,.12);border-color:rgba(93,161,220,.12);color:#d9edff}
+@media(max-width:700px){.history-section{display:none}}
