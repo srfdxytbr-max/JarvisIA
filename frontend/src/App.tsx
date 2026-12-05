@@ -1,4 +1,4 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { Activity, ArrowUp, Command, Cpu, Menu, Plus, Settings2, ShieldCheck, Sparkles } from "lucide-react";
 
 type Message = {
@@ -24,10 +24,9 @@ export default function App() {
     }
   }
 
-  useState(() => {
+  useEffect(() => {
     void checkApi();
-    return 0;
-  });
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
