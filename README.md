@@ -2,73 +2,56 @@
 
 Assistente pessoal inteligente com interface web, desenvolvido em uma arquitetura modular.
 
-## Objetivos
+## Acessar a interface
 
-- Conversar em português de forma natural.
-- Ajudar com programação e análise de código.
-- Integrar futuramente com GitHub e Roblox Studio.
-- Manter memória persistente sob controle do usuário.
-- Executar ferramentas locais somente com autorização para ações importantes.
+Quando a publicação do GitHub Pages terminar, a interface estará disponível em:
+
+**https://srfdxytbr-max.github.io/JarvisIA/**
+
+O endereço acima abre a aplicação web. A página do repositório e este README são apenas a documentação do código.
 
 ## Arquitetura atual
 
 - **Frontend:** React + TypeScript + Vite.
 - **Backend:** Python + FastAPI.
 - **Persistência:** SQLite para conversas e mensagens.
-- **Modelo de IA:** ainda não conectado; a API informa claramente quando está nessa condição.
+- **Modelo de IA:** ainda não conectado.
 
-## Memória de conversas
+## Importante sobre o funcionamento
 
-As conversas são armazenadas no arquivo local `backend/data/jarvis.db`, criado automaticamente quando o backend inicia. Esse banco não deve ser enviado ao GitHub; arquivos `.db` já são ignorados pelo `.gitignore`.
+O GitHub Pages hospeda somente a interface estática. Para enviar mensagens e salvar conversas, o backend precisa estar iniciado no mesmo computador que está abrindo o site, em `http://127.0.0.1:8000`.
 
-A API oferece:
-- `GET /api/health` — estado do serviço.
-- `GET /api/conversations` — lista de conversas.
-- `GET /api/conversations/{id}/messages` — mensagens de uma conversa.
-- `POST /api/chat` — salva uma mensagem e retorna a resposta atual do sistema.
-- `DELETE /api/conversations/{id}` — exclui uma conversa.
+A interface publicada ainda não terá uma IA real até conectarmos um provedor de modelo. No estado atual, o backend responde com uma mensagem provisória.
 
-## Requisitos
+## Executar o backend no Windows
 
-- Node.js 20 ou superior.
-- Python 3.11 ou superior.
+Na pasta do projeto:
 
-## Executar em desenvolvimento
-
-### Backend
-
-No terminal, a partir da raiz do projeto:
-
-```bash
+```powershell
 cd backend
 python -m venv .venv
-```
-
-Ative o ambiente virtual:
-
-- Windows PowerShell: `.venv\\Scripts\\Activate.ps1`
-- macOS/Linux: `source .venv/bin/activate`
-
-Instale as dependências e inicie a API:
-
-```bash
+.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-A API ficará em http://127.0.0.1:8000 e a documentação em http://127.0.0.1:8000/docs.
+Depois, abra a interface publicada no mesmo computador. A API ficará em `http://127.0.0.1:8000` e sua documentação em `http://127.0.0.1:8000/docs`.
 
-### Frontend
+## Executar o frontend localmente
 
-Em outro terminal, a partir da raiz:
+Em outro terminal:
 
-```bash
+```powershell
 cd frontend
 npm install
 npm run dev
 ```
 
-Abra o endereço informado pelo Vite (normalmente http://localhost:5173).
+Abra o endereço informado pelo Vite, normalmente `http://localhost:5173`.
+
+## Publicação
+
+O GitHub Actions compila automaticamente o frontend e publica a pasta `frontend/dist` no GitHub Pages sempre que houver alterações na branch `main`.
 
 ## Próximas etapas
 
@@ -76,5 +59,3 @@ Abra o endereço informado pelo Vite (normalmente http://localhost:5173).
 2. Criar configurações e controles de privacidade.
 3. Implementar memória contextual além do histórico de mensagens.
 4. Planejar integrações com GitHub e Roblox Studio com autorização explícita.
-
-O projeto está em desenvolvimento. A conexão com um modelo de IA e as integrações externas ainda não estão implementadas.
