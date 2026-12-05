@@ -10,12 +10,23 @@ Assistente pessoal inteligente com interface web, desenvolvido em uma arquitetur
 - Manter memória persistente sob controle do usuário.
 - Executar ferramentas locais somente com autorização para ações importantes.
 
-## Arquitetura inicial
+## Arquitetura atual
 
 - **Frontend:** React + TypeScript + Vite.
 - **Backend:** Python + FastAPI.
-- **Persistência:** SQLite (etapa futura).
-- **Modelo de IA:** camada modular, a ser definida após testar opções gratuitas compatíveis com o notebook.
+- **Persistência:** SQLite para conversas e mensagens.
+- **Modelo de IA:** ainda não conectado; a API informa claramente quando está nessa condição.
+
+## Memória de conversas
+
+As conversas são armazenadas no arquivo local `backend/data/jarvis.db`, criado automaticamente quando o backend inicia. Esse banco não deve ser enviado ao GitHub; arquivos `.db` já são ignorados pelo `.gitignore`.
+
+A API oferece:
+- `GET /api/health` — estado do serviço.
+- `GET /api/conversations` — lista de conversas.
+- `GET /api/conversations/{id}/messages` — mensagens de uma conversa.
+- `POST /api/chat` — salva uma mensagem e retorna a resposta atual do sistema.
+- `DELETE /api/conversations/{id}` — exclui uma conversa.
 
 ## Requisitos
 
@@ -59,6 +70,11 @@ npm run dev
 
 Abra o endereço informado pelo Vite (normalmente http://localhost:5173).
 
-## Estado do projeto
+## Próximas etapas
 
-Esta é a estrutura inicial. A conexão com um modelo de IA, banco de dados, GitHub e ferramentas locais será implementada em etapas, com validação e autorização antes de ações importantes.
+1. Conectar um provedor de IA em uma camada independente.
+2. Criar configurações e controles de privacidade.
+3. Implementar memória contextual além do histórico de mensagens.
+4. Planejar integrações com GitHub e Roblox Studio com autorização explícita.
+
+O projeto está em desenvolvimento. A conexão com um modelo de IA e as integrações externas ainda não estão implementadas.
