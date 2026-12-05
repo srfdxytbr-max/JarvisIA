@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import sqlite3
 import uuid
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -26,8 +26,21 @@ def connect_database() -> sqlite3.Connection:
     return connection
 
 
+@contextmanager
+def database_session():
+    connection = connect_database()
+    try:
+        yield connection
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+    finally:
+        connection.close()
+
+
 def initialize_database() -> None:
-    with connect_database() as connection:
+    with database_session() as connection:
         connection.executescript(
             """
             CREATE TABLE IF NOT EXISTS conversations (
@@ -106,7 +119,7 @@ def create_conversation(title: str) -> dict[str, str]:
     timestamp = now_iso()
     clean_title = title.strip().replace("\n", " ")[:48] or "Nova conversa"
 
-    with connect_database() as connection:
+    with database_session() as connection:
         connection.execute(
             """
             INSERT INTO conversations (id, title, created_at, updated_at)
@@ -135,7 +148,7 @@ def health() -> dict[str, str]:
 
 @app.get("/api/conversations", response_model=list[ConversationSummary])
 def list_conversations() -> list[dict[str, Any]]:
-    with connect_database() as connection:
+    with database_session() as connection:
         rows = connection.execute(
             """
             SELECT id, title, created_at, updated_at
@@ -151,7 +164,7 @@ def list_conversations() -> list[dict[str, Any]]:
     response_model=list[MessageRecord],
 )
 def list_messages(conversation_id: str) -> list[dict[str, Any]]:
-    with connect_database() as connection:
+    with database_session() as connection:
         conversation = connection.execute(
             "SELECT id FROM conversations WHERE id = ?",
             (conversation_id,),
@@ -174,7 +187,7 @@ def list_messages(conversation_id: str) -> list[dict[str, Any]]:
 
 @app.delete("/api/conversations/{conversation_id}")
 def delete_conversation(conversation_id: str) -> dict[str, bool]:
-    with connect_database() as connection:
+    with database_session() as connection:
         cursor = connection.execute(
             "DELETE FROM conversations WHERE id = ?",
             (conversation_id,),
@@ -190,7 +203,7 @@ def chat(request: ChatRequest) -> ChatResponse:
     if not message:
         raise HTTPException(status_code=422, detail="A mensagem não pode estar vazia.")
 
-    with connect_database() as connection:
+    with database_session() as connection:
         if request.conversation_id:
             conversation = connection.execute(
                 "SELECT id, title FROM conversations WHERE id = ?",
